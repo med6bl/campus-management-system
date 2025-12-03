@@ -1,0 +1,44 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: student_service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/students/**
+            - id: university_service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/universities/**
+            - id: course_service
+              uri: http://localhost:8000
+              predicates:
+                - Path=/api/**
+            - id: chatbot_service
+              uri: http://localhost:8002
+              predicates:
+                - Path=/api/translate/**, /api/summarize/**
+            - id: graphql_service
+              uri: http://localhost:4000
+              predicates:
+                - Path=/graphql/**
+
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*" # frontend
+                allowedMethods: "*"
+                allowedHeaders: "*"
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+

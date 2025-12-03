@@ -1,0 +1,46 @@
+# Node modules
+node_modules/
+**/node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+venv/
+**/venv/
+env/
+**/env/
+.venv/
+**/.venv/
+.env
+**/.env
+
+# Java
+target/
+**/target/
+*.class
+.mvn/wrapper/maven-wrapper.properties
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Django
+db.sqlite3
+media/
+**/media/
+static/
+**/static/
+
+# Logs
+*.log
+# Add to .gitignore
+Add-Content -Path .gitignore -Value "`n# Python virtual environments`n.venv/`nvenv/`nenv/`n__pycache__/`n*.pyc`n`n# Node modules`nnode_modules/`n`n# Build files`ndist/`nbuild/`n*.egg-info/"
